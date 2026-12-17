@@ -65,10 +65,10 @@ export function FilterBar({
     : STATUS_OPTIONS.filter(status => status !== "Dead");
 
   return (
-    <div className="bg-[var(--color-surface)] rounded-xl p-4 border border-[var(--color-surface-light)] mb-6">
+    <div className="neu-panel rounded-none p-4 border-[3px] border-[var(--color-ink)] mb-6">
       <div className="flex flex-col lg:flex-row gap-4">
         <div className="flex-1">
-          <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
+          <label className="block text-sm font-bold uppercase tracking-wide text-[var(--color-text-secondary)] mb-2">
             Search Characters
           </label>
           <div className="relative">
@@ -90,19 +90,19 @@ export function FilterBar({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search by name or location..."
-              className="w-full pl-10 pr-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:border-[var(--color-accent)]"
+              className="w-full pl-10 pr-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:border-[var(--color-ink)]"
             />
           </div>
         </div>
 
         <div className="sm:w-40">
-          <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
+          <label className="block text-sm font-bold uppercase tracking-wide text-[var(--color-text-secondary)] mb-2">
             Status
           </label>
           <select
             value={selectedStatus}
             onChange={(e) => onStatusChange(e.target.value)}
-            className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] focus:border-[var(--color-accent)] cursor-pointer"
+            className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] focus:border-[var(--color-ink)] cursor-pointer"
           >
             {availableStatusOptions.map((status) => (
               <option key={status} value={status}>
@@ -113,13 +113,13 @@ export function FilterBar({
         </div>
 
         <div className="sm:w-48">
-          <label className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
+          <label className="block text-sm font-bold uppercase tracking-wide text-[var(--color-text-secondary)] mb-2">
             Species
           </label>
           <select
             value={selectedSpecies}
             onChange={(e) => onSpeciesChange(e.target.value)}
-            className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] focus:border-[var(--color-accent)] cursor-pointer"
+            className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] focus:border-[var(--color-ink)] cursor-pointer"
           >
             {SPECIES_OPTIONS.map((species) => (
               <option key={species} value={species}>
@@ -154,7 +154,7 @@ export function FilterBar({
               onSpeciesChange("All");
               onSearchChange("");
             }}
-            className="ml-4 text-[var(--color-accent)] hover:text-[var(--color-accent-light)] transition-colors"
+            className="ml-4 font-bold uppercase text-[var(--color-accent)] hover:text-[var(--color-portal)] transition-colors"
           >
             Clear filters
           </button>
@@ -165,7 +165,7 @@ export function FilterBar({
             <select
               value={itemsPerPage}
               onChange={(e) => onItemsPerPageChange(Number(e.target.value))}
-              className="px-2 py-1 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-md text-[var(--color-text-primary)] focus:border-[var(--color-accent)] cursor-pointer"
+              className="px-2 py-1 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] focus:border-[var(--color-ink)] cursor-pointer"
             >
               {ITEMS_PER_PAGE_OPTIONS.map((count) => (
                 <option key={count} value={count}>
@@ -175,33 +175,33 @@ export function FilterBar({
             </select>
             <span className="text-[var(--color-text-secondary)]">per page</span>
           </div>
-          <div className="flex items-center gap-1.5 border-l border-[var(--color-surface-light)] pl-4">
+          <div className="flex items-center gap-1.5 border-l-[3px] border-[var(--color-ink)] pl-4">
             {ITEMS_PER_ROW_OPTIONS.map((count) => (
               <button
                 key={count}
                 onClick={() => onItemsPerRowChange(count)}
-                className={`p-1.5 rounded-md transition-colors ${
+                className={`p-1.5 rounded-none border-[3px] border-[var(--color-ink)] transition-colors ${
                   itemsPerRow === count
-                    ? "bg-[var(--color-accent)] text-[var(--color-midnight)]"
+                    ? "bg-[var(--color-accent)] text-[var(--color-midnight)] shadow-[3px_3px_0_0_var(--color-ink)]"
                     : "bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 }`}
                 title={`${count} per row`}
               >
                 <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor">
                   {count === 1 && (
-                    <rect x="2" y="4" width="12" height="8" rx="1" />
+                    <rect x="2" y="4" width="12" height="8" />
                   )}
                   {count === 2 && (
                     <>
-                      <rect x="1" y="4" width="6" height="8" rx="1" />
-                      <rect x="9" y="4" width="6" height="8" rx="1" />
+                      <rect x="1" y="4" width="6" height="8" />
+                      <rect x="9" y="4" width="6" height="8" />
                     </>
                   )}
                   {count === 3 && (
                     <>
-                      <rect x="1" y="4" width="4" height="8" rx="1" />
-                      <rect x="6" y="4" width="4" height="8" rx="1" />
-                      <rect x="11" y="4" width="4" height="8" rx="1" />
+                      <rect x="1" y="4" width="4" height="8" />
+                      <rect x="6" y="4" width="4" height="8" />
+                      <rect x="11" y="4" width="4" height="8" />
                     </>
                   )}
                 </svg>

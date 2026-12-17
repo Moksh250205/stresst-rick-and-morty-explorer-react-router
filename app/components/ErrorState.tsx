@@ -11,9 +11,9 @@ interface ErrorStateProps {
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <div className="text-center py-16">
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-error)]/20 mb-4">
+      <div className="inline-flex items-center justify-center w-16 h-16 rounded-none bg-[var(--color-error)] border-[3px] border-[var(--color-ink)] shadow-[4px_4px_0_0_var(--color-ink)] mb-4">
         <svg
-          className="w-8 h-8 text-[var(--color-error)]"
+          className="w-8 h-8 text-[var(--color-ink)]"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -26,15 +26,15 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
           />
         </svg>
       </div>
-      <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-2">
+      <h3 className="text-xl font-black uppercase tracking-wide text-[var(--color-text-primary)] mb-2">
         Something went wrong
       </h3>
-      <p className="text-[var(--color-text-secondary)] mb-6 max-w-md mx-auto">
+      <p className="font-bold text-[var(--color-text-secondary)] mb-6 max-w-md mx-auto">
         {message}
       </p>
       <button
         onClick={onRetry}
-        className="btn-glow px-6 py-3 bg-[var(--color-accent)] hover:bg-[var(--color-accent-light)] text-white font-medium rounded-lg transition-colors"
+        className="btn-glow px-6 py-3 bg-[var(--color-accent)] hover:bg-[var(--color-accent-light)] text-[var(--color-ink)] font-black uppercase tracking-wide rounded-none border-[3px] border-[var(--color-ink)] shadow-[6px_6px_0_0_var(--color-ink)]"
       >
         Try Again
       </button>

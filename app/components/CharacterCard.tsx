@@ -29,11 +29,11 @@ function getStatusColor(status: Character["status"]): string {
 export function CharacterCard({ character, onViewEpisodes, animationDelay }: CharacterCardProps) {
   return (
     <article
-      className="animate-slide-up card-glow bg-[var(--color-surface)] rounded-xl overflow-hidden border border-[var(--color-surface-light)]"
+      className="animate-slide-up card-glow overflow-hidden rounded-none border-[3px] border-[var(--color-ink)] bg-[var(--color-surface)]"
       style={{ animationDelay: `${animationDelay}ms` }}
     >
       <div className="flex flex-col sm:flex-row">
-        <div className="sm:w-40 h-48 sm:h-auto flex-shrink-0">
+        <div className="sm:w-40 h-48 sm:h-auto flex-shrink-0 border-b-[3px] border-[var(--color-ink)] sm:border-b-0 sm:border-r-[3px]">
           <img
             src={character.image}
             alt={character.name}
@@ -42,37 +42,37 @@ export function CharacterCard({ character, onViewEpisodes, animationDelay }: Cha
         </div>
         <div className="flex-1 p-5">
           <div className="flex items-center gap-2 mb-2">
-            <h3 className="text-lg font-bold text-[var(--color-text-primary)]">
+            <h3 className="text-lg font-black uppercase tracking-tight text-[var(--color-text-primary)]">
               {character.name}
             </h3>
           </div>
           
           <div className="flex items-center gap-2 mb-3">
-            <span className={`w-2 h-2 rounded-full ${getStatusColor(character.status)}`} />
-            <span className="text-sm text-[var(--color-text-secondary)]">
+            <span className={`h-3 w-3 flex-shrink-0 rounded-none border-2 border-[var(--color-ink)] ${getStatusColor(character.status)}`} />
+            <span className="text-sm font-bold uppercase tracking-wide text-[var(--color-text-secondary)]">
               {character.status} - {character.species}
             </span>
           </div>
 
           <div className="space-y-2 text-sm">
             <div>
-              <span className="text-[var(--color-text-secondary)]">Gender: </span>
-              <span className="text-[var(--color-text-primary)]">{character.gender}</span>
+              <span className="font-bold uppercase tracking-wide text-[var(--color-text-secondary)]">Gender: </span>
+              <span className="font-semibold text-[var(--color-text-primary)]">{character.gender}</span>
             </div>
             <div>
-              <span className="text-[var(--color-text-secondary)]">Origin: </span>
-              <span className="text-[var(--color-text-primary)]">{character.origin.name}</span>
+              <span className="font-bold uppercase tracking-wide text-[var(--color-text-secondary)]">Origin: </span>
+              <span className="font-semibold text-[var(--color-text-primary)]">{character.origin.name}</span>
             </div>
             <div>
-              <span className="text-[var(--color-text-secondary)]">Location: </span>
-              <span className="text-[var(--color-text-primary)]">{character.location.name}</span>
+              <span className="font-bold uppercase tracking-wide text-[var(--color-text-secondary)]">Location: </span>
+              <span className="font-semibold text-[var(--color-text-primary)]">{character.location.name}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-4 mt-4">
             <button
               onClick={() => onViewEpisodes(character)}
-              className="btn-glow flex items-center gap-2 px-4 py-2 rounded-lg bg-[var(--color-surface-light)] hover:bg-[var(--color-accent)]/20 text-[var(--color-text-secondary)] hover:text-[var(--color-accent-light)] transition-colors"
+              className="btn-glow flex items-center gap-2 rounded-none border-[3px] border-[var(--color-ink)] bg-[var(--color-accent)] px-4 py-2 font-black uppercase tracking-wide text-[var(--color-midnight)]"
             >
               <svg
                 className="w-4 h-4"
