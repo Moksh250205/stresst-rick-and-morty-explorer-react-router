@@ -22,6 +22,10 @@ export const links: Route.LinksFunction = () => [
   },
   {
     rel: "stylesheet",
+    href: "https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap",
+  },
+  {
+    rel: "stylesheet",
     href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap",
   },
 ];
@@ -35,7 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="bg-[var(--color-bg-start)] text-[var(--color-text-primary)] font-sans antialiased">
         <ToastProvider>
           <AppProvider>
             {children}
@@ -70,14 +74,18 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   }
 
   return (
-    <main className="pt-16 p-4 container mx-auto">
-      <h1 className="text-4xl font-bold text-[var(--color-accent)]">{message}</h1>
-      <p className="text-[var(--color-text-secondary)] mt-2">{details}</p>
-      {stack && (
-        <pre className="w-full p-4 overflow-x-auto mt-4 bg-[var(--color-surface)] rounded-lg">
-          <code className="text-sm">{stack}</code>
-        </pre>
-      )}
+    <main className="min-h-screen p-4 pt-16 container mx-auto">
+      <div className="neu-panel p-6 md:p-8">
+        <h1 className="text-5xl font-bold uppercase tracking-tight text-[var(--color-midnight)] bg-[var(--color-accent)] border-[3px] border-[var(--color-ink)] shadow-[6px_6px_0_0_var(--color-ink)] px-4 py-2 inline-block">
+          {message}
+        </h1>
+        <p className="text-[var(--color-text-secondary)] mt-6 text-lg font-semibold">{details}</p>
+        {stack && (
+          <pre className="w-full p-4 overflow-x-auto mt-6 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] shadow-[6px_6px_0_0_var(--color-ink)] rounded-none">
+            <code className="text-sm">{stack}</code>
+          </pre>
+        )}
+      </div>
     </main>
   );
 }

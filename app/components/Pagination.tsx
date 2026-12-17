@@ -51,7 +51,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-2 rounded-lg bg-[var(--color-surface)] border border-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-light)] hover:text-[var(--color-text-primary)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="px-3 py-2 rounded-none bg-[var(--color-surface)] border-[3px] border-[var(--color-ink)] text-[var(--color-text-primary)] font-bold shadow-[4px_4px_0_0_var(--color-ink)] hover:bg-[var(--color-surface-light)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 transition-all"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -63,10 +63,10 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
           <button
             key={index}
             onClick={() => onPageChange(page)}
-            className={`min-w-[40px] px-3 py-2 rounded-lg border transition-colors ${
+            className={`min-w-[40px] px-3 py-2 rounded-none border-[3px] border-[var(--color-ink)] font-bold shadow-[4px_4px_0_0_var(--color-ink)] transition-all ${
               currentPage === page
-                ? "bg-[var(--color-accent)] border-[var(--color-accent)] text-white"
-                : "bg-[var(--color-surface)] border-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-light)] hover:text-[var(--color-text-primary)]"
+                ? "bg-[var(--color-accent)] text-[var(--color-midnight)]"
+                : "bg-[var(--color-surface)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface-light)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
             }`}
           >
             {page}
@@ -74,7 +74,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
         ) : (
           <span
             key={index}
-            className="px-2 text-[var(--color-text-secondary)]"
+            className="px-2 font-bold text-[var(--color-text-primary)]"
           >
             {page}
           </span>
@@ -84,7 +84,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-2 rounded-lg bg-[var(--color-surface)] border border-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-light)] hover:text-[var(--color-text-primary)] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="px-3 py-2 rounded-none bg-[var(--color-surface)] border-[3px] border-[var(--color-ink)] text-[var(--color-text-primary)] font-bold shadow-[4px_4px_0_0_var(--color-ink)] hover:bg-[var(--color-surface-light)] hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-[6px_6px_0_0_var(--color-ink)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none disabled:hover:translate-x-0 disabled:hover:translate-y-0 transition-all"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

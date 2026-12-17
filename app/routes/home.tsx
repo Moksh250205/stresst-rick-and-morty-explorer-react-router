@@ -162,21 +162,21 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-[var(--color-bg-start)]">
       <Header />
       
       <main className="flex-1 container mx-auto px-6 py-8">
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-[var(--color-text-primary)]">
+        <div className="mb-6 bg-[var(--color-surface)] border-[3px] border-[var(--color-ink)] rounded-none shadow-[6px_6px_0_0_var(--color-ink)] px-5 py-4">
+          <h2 className="text-3xl font-black uppercase tracking-tight text-[var(--color-text-primary)]">
             Welcome back, {profile.username}! 👋
           </h2>
-          <p className="text-[var(--color-text-secondary)] mt-1">
+          <p className="text-[var(--color-text-secondary)] mt-1 font-bold">
             Explore characters from across the multiverse
           </p>
         </div>
 
         {!profile.showDeadCharacters && (
-          <div className="mb-4 px-4 py-3 bg-[var(--color-warning)]/10 border border-[var(--color-warning)]/20 rounded-lg flex items-center gap-2 text-sm text-[var(--color-warning)]">
+          <div className="mb-4 px-4 py-3 bg-[var(--color-warning)] border-[3px] border-[var(--color-ink)] rounded-none shadow-[4px_4px_0_0_var(--color-ink)] flex items-center gap-2 text-sm font-bold text-[var(--color-ink)]">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
@@ -216,20 +216,20 @@ export default function Home() {
             species: selectedSpecies,
           })} />
         ) : displayedCharacters.length === 0 ? (
-          <div className="text-center py-16">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-surface)] mb-4 text-4xl">
+          <div className="text-center py-16 bg-[var(--color-surface)] border-[3px] border-[var(--color-ink)] rounded-none shadow-[6px_6px_0_0_var(--color-ink)]">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-none bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] mb-4 text-4xl">
               🔍
             </div>
-            <h3 className="text-xl font-semibold text-[var(--color-text-primary)] mb-2">
+            <h3 className="text-xl font-black uppercase text-[var(--color-text-primary)] mb-2">
               No characters found
             </h3>
-            <p className="text-[var(--color-text-secondary)]">
+            <p className="text-[var(--color-text-secondary)] font-bold">
               Try adjusting your search or filter criteria
             </p>
           </div>
         ) : (
           <>
-            <div className={`grid gap-4 ${
+            <div className={`grid gap-6 ${
               profile.itemsPerRow === 1 
                 ? "grid-cols-1" 
                 : profile.itemsPerRow === 2 
@@ -255,15 +255,15 @@ export default function Home() {
         )}
       </main>
 
-      <footer className="border-t border-[var(--color-surface-light)] py-6">
-        <div className="container mx-auto px-6 text-center text-sm text-[var(--color-text-secondary)]">
+      <footer className="border-t-4 border-[var(--color-ink)] bg-[var(--color-surface)] py-6">
+        <div className="container mx-auto px-6 text-center text-sm font-bold text-[var(--color-text-secondary)]">
           <p>
             Data provided by{" "}
             <a
               href="https://rickandmortyapi.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--color-portal)] hover:text-[var(--color-accent-light)] transition-colors"
+              className="text-[var(--color-portal)] font-black underline decoration-[3px] underline-offset-2 hover:bg-[var(--color-surface-light)] hover:text-[var(--color-ink)]"
             >
               Rick and Morty API
             </a>

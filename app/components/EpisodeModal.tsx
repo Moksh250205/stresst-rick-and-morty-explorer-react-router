@@ -108,19 +108,19 @@ export function EpisodeModal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-black/60" />
       <div
-        className="relative w-full max-w-2xl max-h-[80vh] bg-[var(--color-surface)] rounded-2xl shadow-2xl border border-[var(--color-accent)]/20 overflow-hidden"
+        className="neu-panel relative w-full max-w-2xl max-h-[80vh] rounded-none border-4 border-[var(--color-ink)] shadow-[8px_8px_0_0_var(--color-ink)] overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 bg-[var(--color-surface)] border-b border-[var(--color-surface-light)] p-6">
+        <div className="sticky top-0 bg-[var(--color-surface)] border-b-4 border-[var(--color-ink)] p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
               {character && (
                 <img
                   src={character.image}
                   alt={character.name}
-                  className="w-12 h-12 rounded-full object-cover border-2 border-[var(--color-accent)]"
+                  className="w-12 h-12 rounded-none object-cover border-[3px] border-[var(--color-ink)]"
                 />
               )}
               <div>
@@ -134,7 +134,7 @@ export function EpisodeModal({
             </div>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-lg bg-[var(--color-surface-light)] hover:bg-[var(--color-error)]/20 flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-error)] transition-colors"
+              className="btn-glow w-8 h-8 rounded-none bg-[var(--color-surface-light)] flex items-center justify-center text-[var(--color-ink)] hover:bg-[var(--color-error)]"
             >
               <svg
                 className="w-5 h-5"
@@ -158,7 +158,7 @@ export function EpisodeModal({
               <div className="flex items-center gap-2 flex-wrap">
                 <button
                   onClick={() => setSelectedSeason("all")}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  className={`btn-glow px-3 py-1.5 rounded-none border-[3px] border-[var(--color-ink)] text-sm font-bold ${
                     selectedSeason === "all"
                       ? "bg-[var(--color-accent)] text-[var(--color-midnight)]"
                       : "bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -170,7 +170,7 @@ export function EpisodeModal({
                   <button
                     key={season}
                     onClick={() => setSelectedSeason(selectedSeason === String(season) ? "all" : String(season))}
-                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`btn-glow px-3 py-1.5 rounded-none border-[3px] border-[var(--color-ink)] text-sm font-bold ${
                       selectedSeason === String(season)
                         ? "bg-[var(--color-accent)] text-[var(--color-midnight)]"
                         : "bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
@@ -193,10 +193,10 @@ export function EpisodeModal({
           {isLoading ? (
             <div className="space-y-4">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="loading-pulse">
-                  <div className="h-4 bg-[var(--color-surface-light)] rounded w-1/3 mb-2" />
-                  <div className="h-3 bg-[var(--color-surface-light)] rounded w-full mb-1" />
-                  <div className="h-3 bg-[var(--color-surface-light)] rounded w-2/3" />
+                <div key={i} className="loading-pulse p-3">
+                  <div className="h-4 bg-[var(--color-surface-light)] rounded-none border-[3px] border-[var(--color-ink)] w-1/3 mb-2" />
+                  <div className="h-3 bg-[var(--color-surface-light)] rounded-none border-[3px] border-[var(--color-ink)] w-full mb-1" />
+                  <div className="h-3 bg-[var(--color-surface-light)] rounded-none border-[3px] border-[var(--color-ink)] w-2/3" />
                 </div>
               ))}
             </div>
@@ -209,19 +209,19 @@ export function EpisodeModal({
               {filteredEpisodes.map((episode) => (
                 <div
                   key={episode.id}
-                  className="p-4 bg-[var(--color-surface-light)] rounded-xl"
+                  className="p-4 bg-[var(--color-surface-light)] rounded-none border-[3px] border-[var(--color-ink)] shadow-[4px_4px_0_0_var(--color-ink)]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 bg-[var(--color-accent)]/20 text-[var(--color-accent-light)] text-xs font-medium rounded">
+                        <span className="px-2 py-0.5 bg-[var(--color-accent)] text-[var(--color-midnight)] text-xs font-bold rounded-none border-[3px] border-[var(--color-ink)]">
                           {episode.episode}
                         </span>
                         <span className="text-xs text-[var(--color-text-secondary)]">
                           {episode.air_date}
                         </span>
                       </div>
-                      <p className="font-medium text-[var(--color-text-primary)]">
+                      <p className="font-bold text-[var(--color-text-primary)]">
                         {episode.name}
                       </p>
                       <p className="text-sm text-[var(--color-text-secondary)] mt-1">

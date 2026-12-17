@@ -72,18 +72,18 @@ export default function Settings() {
       <main className="flex-1 container mx-auto px-6 py-8">
         <div className="max-w-2xl mx-auto">
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-[var(--color-text-primary)] mb-2">
+            <h2 className="text-4xl font-black uppercase tracking-tight text-[var(--color-text-primary)] mb-2">
               Settings
             </h2>
-            <p className="text-[var(--color-text-secondary)]">
+            <p className="text-[var(--color-text-secondary)] font-medium">
               Customize your interdimensional exploration experience
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Profile Section */}
-            <section className="bg-[var(--color-surface)] rounded-xl p-6 border border-[var(--color-surface-light)]">
-              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+            <section className="neu-panel rounded-none p-6">
+              <h3 className="text-lg font-black uppercase tracking-wide text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
                 <span className="text-xl">👤</span>
                 Profile Information
               </h3>
@@ -102,7 +102,7 @@ export default function Settings() {
                     name="username"
                     value={formData.username}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:border-[var(--color-portal)]"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] font-medium"
                   />
                   <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
                     This name will appear in the header and on the Explore page
@@ -122,7 +122,7 @@ export default function Settings() {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:border-[var(--color-portal)]"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] font-medium"
                   />
                 </div>
 
@@ -139,15 +139,15 @@ export default function Settings() {
                     name="favoriteCharacter"
                     value={formData.favoriteCharacter}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:border-[var(--color-portal)]"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] font-medium"
                   />
                 </div>
               </div>
             </section>
 
             {/* Preferences Section */}
-            <section className="bg-[var(--color-surface)] rounded-xl p-6 border border-[var(--color-surface-light)]">
-              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+            <section className="neu-panel rounded-none p-6">
+              <h3 className="text-lg font-black uppercase tracking-wide text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
                 <span className="text-xl">⚙️</span>
                 Preferences
               </h3>
@@ -165,7 +165,7 @@ export default function Settings() {
                     name="theme"
                     value={formData.theme}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] focus:border-[var(--color-portal)] cursor-pointer"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] font-medium cursor-pointer"
                   >
                     <option value="dark">Dark Mode</option>
                     <option value="light">Light Mode</option>
@@ -185,7 +185,7 @@ export default function Settings() {
                     name="itemsPerPage"
                     value={formData.itemsPerPage}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] focus:border-[var(--color-portal)] cursor-pointer"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] font-medium cursor-pointer"
                   >
                     <option value={5}>5</option>
                     <option value={10}>10</option>
@@ -209,7 +209,7 @@ export default function Settings() {
                     name="itemsPerRow"
                     value={formData.itemsPerRow}
                     onChange={handleChange}
-                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border border-[var(--color-surface-light)] rounded-lg text-[var(--color-text-primary)] focus:border-[var(--color-portal)] cursor-pointer"
+                    className="w-full px-4 py-2.5 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none text-[var(--color-text-primary)] font-medium cursor-pointer"
                   >
                     <option value={1}>1 column</option>
                     <option value={2}>2 columns</option>
@@ -223,8 +223,8 @@ export default function Settings() {
             </section>
 
             {/* Toggle Options */}
-            <section className="bg-[var(--color-surface)] rounded-xl p-6 border border-[var(--color-surface-light)]">
-              <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+            <section className="neu-panel rounded-none p-6">
+              <h3 className="text-lg font-black uppercase tracking-wide text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
                 <span className="text-xl">🔔</span>
                 Options
               </h3>
@@ -247,8 +247,8 @@ export default function Settings() {
                       onChange={handleChange}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-[var(--color-surface-light)] rounded-full peer-checked:bg-[var(--color-portal)] transition-colors" />
-                    <div className="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform" />
+                    <div className="w-11 h-6 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none peer-checked:bg-[var(--color-portal)] transition-colors" />
+                    <div className="absolute left-[3px] top-[3px] w-[14px] h-[14px] bg-[var(--color-ink)] rounded-none peer-checked:translate-x-5 transition-transform" />
                   </div>
                 </label>
 
@@ -269,8 +269,8 @@ export default function Settings() {
                       onChange={handleChange}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-[var(--color-surface-light)] rounded-full peer-checked:bg-[var(--color-portal)] transition-colors" />
-                    <div className="absolute left-0.5 top-0.5 w-5 h-5 bg-white rounded-full shadow peer-checked:translate-x-5 transition-transform" />
+                    <div className="w-11 h-6 bg-[var(--color-surface-light)] border-[3px] border-[var(--color-ink)] rounded-none peer-checked:bg-[var(--color-portal)] transition-colors" />
+                    <div className="absolute left-[3px] top-[3px] w-[14px] h-[14px] bg-[var(--color-ink)] rounded-none peer-checked:translate-x-5 transition-transform" />
                   </div>
                 </label>
               </div>
@@ -281,10 +281,10 @@ export default function Settings() {
               <button
                 type="submit"
                 disabled={!hasChanges}
-                className={`flex-1 px-6 py-3 font-semibold rounded-lg transition-colors flex items-center justify-center gap-2 ${
+                className={`flex-1 px-6 py-3 font-black uppercase tracking-wide rounded-none transition-colors flex items-center justify-center gap-2 ${
                   hasChanges
-                    ? "btn-glow bg-[var(--color-portal)] hover:bg-[var(--color-portal)]/80 text-[var(--color-midnight)]"
-                    : "bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] cursor-not-allowed"
+                    ? "btn-glow bg-[var(--color-portal)] text-[var(--color-midnight)]"
+                    : "border-[3px] border-[var(--color-ink)] bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] cursor-not-allowed"
                 }`}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -295,7 +295,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex-1 px-6 py-3 bg-[var(--color-surface-light)] hover:bg-[var(--color-error)]/20 text-[var(--color-text-secondary)] hover:text-[var(--color-error)] font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                className="flex-1 px-6 py-3 btn-glow bg-[var(--color-surface-light)] hover:bg-[var(--color-error)] text-[var(--color-text-primary)] hover:text-white font-black uppercase tracking-wide rounded-none transition-colors flex items-center justify-center gap-2"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -306,13 +306,13 @@ export default function Settings() {
           </form>
 
           {/* Profile Preview */}
-          <section className="mt-8 bg-[var(--color-surface)] rounded-xl p-6 border border-[var(--color-accent)]/20">
-            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
+          <section className="mt-8 neu-panel rounded-none p-6">
+            <h3 className="text-lg font-black uppercase tracking-wide text-[var(--color-text-primary)] mb-4 flex items-center gap-2">
               <span className="text-xl">📋</span>
               Current Profile Preview
             </h3>
             <div className="flex items-start gap-4">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-portal)] flex items-center justify-center text-2xl font-bold text-white">
+              <div className="w-16 h-16 rounded-none bg-[var(--color-accent)] border-[3px] border-[var(--color-ink)] shadow-[4px_4px_0_0_var(--color-ink)] flex items-center justify-center text-2xl font-black text-[var(--color-midnight)]">
                 {profile.username.charAt(0).toUpperCase()}
               </div>
               <div className="flex-1">
@@ -323,19 +323,19 @@ export default function Settings() {
                   {profile.email}
                 </p>
                 <div className="flex flex-wrap gap-2 mt-3">
-                  <span className="px-2 py-1 bg-[var(--color-portal)]/20 text-[var(--color-portal)] text-xs rounded-full">
+                  <span className="px-2 py-1 bg-[var(--color-surface-light)] text-[var(--color-text-primary)] text-xs font-bold rounded-none border-[2px] border-[var(--color-ink)]">
                     ❤️ {profile.favoriteCharacter}
                   </span>
-                  <span className="px-2 py-1 bg-[var(--color-accent)]/20 text-[var(--color-accent-light)] text-xs rounded-full">
+                  <span className="px-2 py-1 bg-[var(--color-accent-light)] text-[var(--color-text-primary)] text-xs font-bold rounded-none border-[2px] border-[var(--color-ink)]">
                     🎨 {profile.theme} theme
                   </span>
-                  <span className="px-2 py-1 bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] text-xs rounded-full">
+                  <span className="px-2 py-1 bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] text-xs font-bold rounded-none border-[2px] border-[var(--color-ink)]">
                     📄 {profile.itemsPerPage} per page
                   </span>
-                  <span className="px-2 py-1 bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] text-xs rounded-full">
+                  <span className="px-2 py-1 bg-[var(--color-surface-light)] text-[var(--color-text-secondary)] text-xs font-bold rounded-none border-[2px] border-[var(--color-ink)]">
                     📊 {profile.itemsPerRow} per row
                   </span>
-                  <span className={`px-2 py-1 text-xs rounded-full ${profile.showDeadCharacters ? 'bg-[var(--color-success)]/20 text-[var(--color-success)]' : 'bg-[var(--color-error)]/20 text-[var(--color-error)]'}`}>
+                  <span className={`px-2 py-1 text-xs font-bold rounded-none border-[2px] border-[var(--color-ink)] ${profile.showDeadCharacters ? 'bg-[var(--color-success)] text-[var(--color-ink)]' : 'bg-[var(--color-error)] text-white'}`}>
                     {profile.showDeadCharacters ? '👀 Showing dead' : '🙈 Hiding dead'}
                   </span>
                 </div>
@@ -345,7 +345,7 @@ export default function Settings() {
         </div>
       </main>
 
-      <footer className="border-t border-[var(--color-surface-light)] py-6">
+      <footer className="border-t-[3px] border-[var(--color-ink)] py-6">
         <div className="container mx-auto px-6 text-center text-sm text-[var(--color-text-secondary)]">
           <p>
             Data provided by{" "}

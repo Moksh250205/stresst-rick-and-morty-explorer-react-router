@@ -11,7 +11,7 @@ export function Header() {
   const isSettings = location.pathname === "/settings";
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-[var(--color-midnight)]/80 border-b border-[var(--color-accent)]/20">
+    <header className="sticky top-0 z-50 bg-[var(--color-surface)] border-b-4 border-[var(--color-ink)]">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -19,10 +19,10 @@ export function Header() {
               to="/"
               className="flex items-center gap-3 hover:opacity-80 transition-opacity"
             >
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-portal)] flex items-center justify-center text-2xl">
+              <div className="w-10 h-10 bg-[var(--color-accent)] border-[3px] border-[var(--color-ink)] shadow-[3px_3px_0_0_var(--color-ink)] flex items-center justify-center text-2xl">
                 🛸
               </div>
-              <h1 className="text-xl font-bold bg-gradient-to-r from-[var(--color-portal)] to-[var(--color-accent-light)] bg-clip-text text-transparent">
+              <h1 className="text-xl font-black uppercase tracking-tight text-[var(--color-text-primary)]">
                 Rick & Morty Explorer
               </h1>
             </Link>
@@ -30,10 +30,10 @@ export function Header() {
           <nav className="flex items-center gap-2">
             <Link
               to="/"
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+              className={`flex items-center gap-2 px-4 py-2 font-black uppercase tracking-wide border-[3px] border-[var(--color-ink)] shadow-[3px_3px_0_0_var(--color-ink)] transition-colors ${
                 isHome
-                  ? "bg-[var(--color-surface)] text-[var(--color-portal)]"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
+                  ? "bg-[var(--color-portal)] text-[var(--color-text-primary)]"
+                  : "bg-[var(--color-surface-light)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
               }`}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -43,10 +43,10 @@ export function Header() {
             </Link>
             <Link
               to="/settings"
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
+              className={`flex items-center gap-2 px-4 py-2 font-black uppercase tracking-wide border-[3px] border-[var(--color-ink)] shadow-[3px_3px_0_0_var(--color-ink)] transition-colors ${
                 isSettings
-                  ? "bg-[var(--color-surface)] text-[var(--color-portal)]"
-                  : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
+                  ? "bg-[var(--color-portal)] text-[var(--color-text-primary)]"
+                  : "bg-[var(--color-surface-light)] text-[var(--color-text-primary)] hover:bg-[var(--color-surface)]"
               }`}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,11 +55,11 @@ export function Header() {
               </svg>
               <span className="hidden sm:inline">Settings</span>
             </Link>
-            <div className="hidden md:flex items-center gap-2 ml-2 pl-4 border-l border-[var(--color-surface-light)]">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--color-accent)] to-[var(--color-portal)] flex items-center justify-center text-sm font-bold text-white">
+            <div className="hidden md:flex items-center gap-2 ml-2 pl-4 border-l-4 border-[var(--color-ink)]">
+              <div className="w-8 h-8 bg-[var(--color-accent)] border-[3px] border-[var(--color-ink)] shadow-[3px_3px_0_0_var(--color-ink)] flex items-center justify-center text-sm font-black text-[var(--color-midnight)]">
                 {profile.username.charAt(0).toUpperCase()}
               </div>
-              <span className="text-sm text-[var(--color-text-secondary)]">
+              <span className="text-sm font-bold text-[var(--color-text-secondary)]">
                 {profile.username}
               </span>
             </div>
